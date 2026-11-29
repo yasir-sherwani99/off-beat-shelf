@@ -60,7 +60,7 @@
               class="relative block overflow-hidden rounded-lg"
             >
               <img
-                src="./images/related-product-1/product-1.webp"
+                src="{{ asset('theme/images/related-product-1/product-1.webp') }}"
                 class="w-full rounded-lg transition-transform duration-300 hover:scale-110"
                 alt="product"
               />
@@ -257,7 +257,7 @@
               class="relative block overflow-hidden rounded-lg"
             >
               <img
-                src="./images/related-product-1/product-2.webp"
+                src="{{ asset('theme/images/related-product-1/product-2.webp') }}"
                 class="w-full rounded-lg transition-transform duration-300 hover:scale-110"
                 alt="product"
               />
@@ -454,7 +454,7 @@
               class="relative block overflow-hidden rounded-lg"
             >
               <img
-                src="./images/related-product-1/product-3.webp"
+                src="{{ asset('theme/images/related-product-1/product-3.webp') }}"
                 class="w-full rounded-lg transition-transform duration-300 hover:scale-110"
                 alt="product"
               />
@@ -651,7 +651,7 @@
               class="relative block overflow-hidden rounded-lg"
             >
               <img
-                src="./images/related-product-1/product-4.webp"
+                src="{{ asset('theme/images/related-product-1/product-4.webp') }}"
                 class="w-full rounded-lg transition-transform duration-300 hover:scale-110"
                 alt="product"
               />
@@ -848,7 +848,7 @@
               class="relative block overflow-hidden rounded-lg"
             >
               <img
-                src="./images/related-product-1/product-5.webp"
+                src="{{ asset('theme/images/related-product-1/product-5.webp') }}"
                 class="w-full rounded-lg transition-transform duration-300 hover:scale-110"
                 alt="product"
               />
@@ -1045,7 +1045,7 @@
               class="relative block overflow-hidden rounded-lg"
             >
               <img
-                src="./images/related-product-1/product-2.webp"
+                src="{{ asset('theme/images/related-product-1/product-2.webp') }}"
                 class="w-full rounded-lg transition-transform duration-300 hover:scale-110"
                 alt="product"
               />
