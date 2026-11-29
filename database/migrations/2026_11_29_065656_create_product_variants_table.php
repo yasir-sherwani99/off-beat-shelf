@@ -13,6 +13,18 @@ return new class extends Migration
     {
         Schema::create('product_variants', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('product_id')->nullable();
+            $table->string('variant_name')->nullable();
+            $table->string('sku')->nullable();
+            $table->integer('weight')->nullable();
+            $table->enum('weight_unit', ['g', 'kg', 'mg', 'lb'])->nullable();
+            $table->integer('volume')->nullable();
+            $table->enum('volume_unit', ['ml', 'L'])->nullable();
+            $table->decimal('price', 10, 2);
+            $table->decimal('sales_price', 10, 2)->nullable();
+            $table->integer('stock_qty')->default(0);
+            $table->boolean('is_default')->default(false);
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }
