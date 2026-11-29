@@ -61,7 +61,7 @@
 </label>
 <div class="flex items-center gap-3">
 <a class="flex size-25 shrink-0 items-center justify-center rounded-xl" href="product-details-6.html">
-<img alt="" class="h-full w-full rounded-xl object-cover" src="./images/wishlist/product-1.jpg"/>
+<img alt="" class="h-full w-full rounded-xl object-cover" src="{{ asset('theme/images/wishlist/product-1.jpg') }}" />
 </a>
 <div class="flex flex-col justify-between">
 <div class="space-y-2.5">
@@ -161,7 +161,7 @@
 </label>
 <div class="flex items-center gap-3">
 <a class="flex size-25 shrink-0 items-center justify-center rounded-xl" href="product-details-2.html">
-<img alt="" class="h-full w-full rounded-xl transition-transform duration-300" src="./images/wishlist/product-2.jpg"/>
+<img alt="" class="h-full w-full rounded-xl transition-transform duration-300" src="{{ asset('theme/images/wishlist/product-2.jpg') }}" />
 </a>
 <div class="flex flex-col justify-between">
 <div class="space-y-2.5">
@@ -259,7 +259,7 @@
 </label>
 <div class="flex items-center gap-3">
 <a class="flex size-25 shrink-0 items-center justify-center rounded-xl" href="product-details-3.html">
-<img alt="" class="h-full w-full rounded-xl object-cover" src="./images/wishlist/product-3.jpg"/>
+<img alt="" class="h-full w-full rounded-xl object-cover" src="{{ asset('theme/images/wishlist/product-3.jpg') }}"/>
 </a>
 <div class="flex flex-col justify-between">
 <div class="space-y-2.5">

@@ -322,7 +322,7 @@
         <li class="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row">
           <div>
             <img
-              src="./images/user-dashboard/order-details/product-1.webp"
+              src="{{ asset('theme/images/user-dashboard/order-details/product-1.webp') }}"
               class="w-full sm:size-30"
               alt=""
             />
@@ -423,7 +423,7 @@
         <li class="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row">
           <div>
             <img
-              src="./images/user-dashboard/order-details/product-2.webp"
+               src="{{ asset('theme/images/user-dashboard/order-details/product-2.webp') }}"
               class="w-full sm:size-30"
               alt=""
             />
@@ -524,7 +524,7 @@
         <li class="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row">
           <div>
             <img
-              src="./images/user-dashboard/order-details/product-3.webp"
+              src="{{ asset('theme/images/user-dashboard/order-details/product-3.webp') }}"
               class="w-full sm:size-30"
               alt=""
             />
