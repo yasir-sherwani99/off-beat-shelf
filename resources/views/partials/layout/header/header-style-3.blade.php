@@ -1,0 +1,262 @@
+<header class="fixed top-0 z-50 w-full bg-white">
+  <div
+    class="hidden w-full border-b border-gray-300 px-5 py-4 xl:block xl:px-7.5"
+  >
+    <div class="flex items-center justify-between gap-5">
+      <a href="index.html" class="shrink-0">
+        <img src="./images/logo/logo-1-green.svg" alt="" />
+      </a>
+      <div class="hidden xl:flex">
+        <div class="relative w-[647px]">
+          <input
+            type="text"
+            placeholder="Search for the items"
+            class="border-gray-tertiary/32 focus:ring-primary-main h-12 w-full rounded-full border px-4 py-3 pl-12 focus:outline-0"
+          />
+          <span class="absolute top-1/2 left-4 -translate-y-1/2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M17.5 17.5L22 22"
+                stroke="#919EAB"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M20 11C20 6.02944 15.9706 2 11 2C6.02944 2 2 6.02944 2 11C2 15.9706 6.02944 20 11 20C15.9706 20 20 15.9706 20 11Z"
+                stroke="#919EAB"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div class="hidden gap-6 sm:flex" x-data="{ cartOpen: false }">
+        <!-- Account Submenu -->
+        <div class="group relative">
+          <button
+            class="flex cursor-pointer items-center gap-4 text-left focus:outline-none"
+          >
+            <div
+              class="bg-primary-main inline-flex size-12 shrink-0 items-center justify-center rounded-full"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M19.5433 10.5002L22 11.0002C21.497 5.94692 17.2229 2.00024 12.0247 2.00024C6.48823 2.00024 2 6.4774 2 12.0002C2 17.5231 6.48823 22.0002 12.0247 22.0002C16.1355 22.0002 19.6684 19.5321 21.2154 16.0002"
+                  stroke="#AAF27F"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M9.5803 16.3575L9.27607 17.043L9.27607 17.043L9.5803 16.3575ZM8.63321 15.3428L7.93367 15.6132L7.93367 15.6132L8.63321 15.3428ZM15.3668 15.3428L16.0663 15.6132L16.0663 15.6132L15.3668 15.3428ZM14.4197 16.3575L14.7239 17.043L14.7239 17.043L14.4197 16.3575ZM14.4197 11.018L14.7239 10.3324V10.3324L14.4197 11.018ZM15.3668 12.0327L16.0663 11.7623L16.0663 11.7623L15.3668 12.0327ZM9.5803 11.018L9.27607 10.3324H9.27607L9.5803 11.018ZM8.63321 12.0327L7.93367 11.7623V11.7623L8.63321 12.0327ZM9.5 10.8752C9.5 11.2895 9.83579 11.6252 10.25 11.6252C10.6642 11.6252 11 11.2895 11 10.8752H10.25H9.5ZM13 10.8752C13 11.2895 13.3358 11.6252 13.75 11.6252C14.1642 11.6252 14.5 11.2895 14.5 10.8752H13.75H13ZM11.125 10.8752V11.6252H12.875V10.8752V10.1252H11.125V10.8752ZM12.875 16.5002V15.7502H11.125V16.5002L11.125 17.2502H12.875V16.5002ZM11.125 16.5002V15.7502C10.7063 15.7502 10.4325 15.7498 10.2222 15.7344C10.0196 15.7196 9.93381 15.6939 9.88454 15.672L9.5803 16.3575L9.27607 17.043C9.5484 17.1639 9.82724 17.2095 10.1128 17.2304C10.3905 17.2507 10.7283 17.2502 11.125 17.2502L11.125 16.5002ZM8.5 13.6877H7.75C7.75 14.115 7.74965 14.4705 7.76817 14.7613C7.78706 15.058 7.82777 15.3393 7.93367 15.6132L8.63321 15.3428L9.33275 15.0723C9.30544 15.0017 9.27955 14.8923 9.26514 14.666C9.25035 14.4339 9.25 14.1341 9.25 13.6877H8.5ZM9.5803 16.3575L9.88454 15.672C9.64711 15.5666 9.44273 15.3568 9.33275 15.0723L8.63321 15.3428L7.93367 15.6132C8.17892 16.2476 8.6559 16.7678 9.27607 17.043L9.5803 16.3575ZM15.5 13.6877H14.75C14.75 14.1341 14.7496 14.4339 14.7349 14.666C14.7205 14.8923 14.6946 15.0017 14.6672 15.0723L15.3668 15.3428L16.0663 15.6132C16.1722 15.3393 16.2129 15.058 16.2318 14.7613C16.2504 14.4705 16.25 14.115 16.25 13.6877H15.5ZM12.875 16.5002V17.2502C13.2717 17.2502 13.6095 17.2507 13.8872 17.2304C14.1728 17.2095 14.4516 17.1639 14.7239 17.043L14.4197 16.3575L14.1155 15.672C14.0662 15.6939 13.9804 15.7196 13.7778 15.7344C13.5675 15.7498 13.2937 15.7502 12.875 15.7502V16.5002ZM15.3668 15.3428L14.6672 15.0723C14.5573 15.3568 14.3529 15.5666 14.1155 15.672L14.4197 16.3575L14.7239 17.043C15.3441 16.7678 15.8211 16.2476 16.0663 15.6132L15.3668 15.3428ZM12.875 10.8752V11.6252C13.2937 11.6252 13.5675 11.6257 13.7778 11.6411C13.9804 11.6559 14.0662 11.6816 14.1155 11.7035L14.4197 11.018L14.7239 10.3324C14.4516 10.2116 14.1728 10.166 13.8872 10.1451C13.6095 10.1248 13.2717 10.1252 12.875 10.1252V10.8752ZM15.5 13.6877H16.25C16.25 13.2605 16.2504 12.905 16.2318 12.6142C16.2129 12.3175 16.2129 11.7623 16.0663 11.7623L15.3668 12.0327L14.6672 12.3032C14.6946 12.3738 14.7205 12.4832 14.7349 12.7095C14.7496 12.9416 14.75 13.2413 14.75 13.6877H15.5ZM14.4197 11.018L14.1155 11.7035C14.3529 11.8089 14.5573 12.0187 14.6672 12.3032L15.3668 12.0327L16.0663 11.7623C15.8211 11.1279 15.3441 10.6077 14.7239 10.3324L14.4197 11.018ZM11.125 10.8752V10.1252C10.7283 10.1252 10.3905 10.1248 10.1128 10.1451C9.82724 10.166 9.5484 10.2116 9.27607 10.3324L9.5803 11.018L9.88454 11.7035C9.93381 11.6816 10.0196 11.6559 10.2222 11.6411C10.4325 11.6257 10.7063 11.6252 11.125 11.6252V10.8752ZM8.5 13.6877H9.25C9.25 13.2413 9.25035 12.9416 9.26514 12.7095C9.27955 12.4832 9.30544 12.3738 9.33275 12.3032L8.63321 12.0327L7.93367 11.7623C7.82777 12.0362 7.78706 12.3175 7.76817 12.6142C7.74965 12.905 7.75 13.2605 7.75 13.6877H8.5ZM9.5803 11.018L9.27607 10.3324C8.6559 10.6077 8.17892 11.1279 7.93367 11.7623L8.63321 12.0327L9.33275 12.3032C9.44273 12.0187 9.64711 11.8089 9.88454 11.7035L9.5803 11.018ZM10.25 10.8752H11V9.18774H10.25H9.5V10.8752H10.25ZM13.75 9.18774H13V10.8752H13.75H14.5V9.18774H13.75ZM12 7.50024V8.25024C12.5782 8.25024 13 8.69545 13 9.18774H13.75H14.5C14.5 7.81608 13.3548 6.75024 12 6.75024V7.50024ZM10.25 9.18774H11C11 8.69545 11.4218 8.25024 12 8.25024V7.50024V6.75024C10.6452 6.75024 9.5 7.81608 9.5 9.18774H10.25Z"
+                  fill="#AAF27F"
+                />
+              </svg>
+            </div>
+            <div>
+              <span
+                class="text-gray-secondary flex items-center justify-between text-base"
+              >
+                Account
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  class="transition-transform duration-200 group-hover:rotate-180"
+                >
+                  <path
+                    d="M5 7.5L9.29289 11.7929C9.62623 12.1262 9.79289 12.2929 10 12.2929C10.2071 12.2929 10.3738 12.1262 10.7071 11.7929L15 7.5"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span class="text-gray-primary block text-base"
+                >Sign in/ Sign up</span
+              >
+            </div>
+          </button>
+          <!-- Dropdown Submenu -->
+          <div
+            class="shadow-light invisible absolute top-full right-0 z-50 mt-2 w-52 rounded-2xl border border-gray-300 bg-white p-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100"
+          >
+            <ul class="space-y-1">
+              <li>
+                <button
+                  @click="$dispatch('open-signin')"
+                  class="hover:bg-primary-main/10 hover:text-primary-main text-gray-secondary block w-full cursor-pointer rounded-lg px-4 py-2 text-left text-sm font-medium transition"
+                >
+                  Login
+                </button>
+              </li>
+              <li>
+                <a
+                  href="signup.html"
+                  class="hover:bg-primary-main/10 hover:text-primary-main text-gray-secondary block rounded-lg px-4 py-2 text-sm font-medium transition"
+                  >Register</a
+                >
+              </li>
+              <li>
+                <a
+                  href="forgot-password.html"
+                  class="hover:bg-primary-main/10 hover:text-primary-main text-gray-secondary block rounded-lg px-4 py-2 text-sm font-medium transition"
+                  >Forget Password</a
+                >
+              </li>
+              <li>
+                <a
+                  href="password-reset.html"
+                  class="hover:bg-primary-main/10 hover:text-primary-main text-gray-secondary block rounded-lg px-4 py-2 text-sm font-medium transition"
+                  >Set Password</a
+                >
+              </li>
+              <li>
+                <a
+                  href="otp-verification.html"
+                  class="hover:bg-primary-main/10 hover:text-primary-main text-gray-secondary block rounded-lg px-4 py-2 text-sm font-medium transition"
+                  >OTP Verification</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div @click="cartOpen = true" class="flex items-center gap-4 cursor-pointer">
+          <div
+            class="bg-primary-main inline-flex size-12 shrink-0 items-center justify-center rounded-full"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M8 16L16.7201 15.2733C19.4486 15.046 20.0611 14.45 20.3635 11.7289L21 6"
+                stroke="#AAF27F"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M6 6L22 6"
+                stroke="#AAF27F"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="6"
+                cy="20"
+                r="2"
+                stroke="#AAF27F"
+                stroke-width="1.5"
+              />
+              <circle
+                cx="17"
+                cy="20"
+                r="2"
+                stroke="#AAF27F"
+                stroke-width="1.5"
+              />
+              <path
+                d="M8 20L15 20"
+                stroke="#AAF27F"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M2 2L2.966 2C3.91068 2 4.73414 2.62459 4.96326 3.51493L7.93852 15.0765C8.08887 15.6608 7.9602 16.2797 7.58824 16.7616L6.63213 18"
+                stroke="#AAF27F"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <span class="text-gray-secondary block text-base">Cart</span>
+            <span class="text-gray-primary block text-base">0- Items</span>
+          </div>
+        </div>
+        <include src="./cart-drawer-3.html"></include>
+      </div>
+    </div>
+  </div>
+  <div
+    class="relative hidden items-center justify-between border-b border-gray-300 px-5 py-3 xl:flex xl:px-7.5"
+  >
+    <include src="./nav-1.html" />
+    <div class="flex items-center gap-4">
+      <div
+        class="bg-gray-tertiary/8 inline-flex size-12 shrink-0 items-center justify-center rounded-full"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M17 10.8045C17 10.4588 17 10.286 17.052 10.132C17.2032 9.68444 17.6018 9.51076 18.0011 9.32888C18.45 9.12442 18.6744 9.02219 18.8968 9.0042C19.1493 8.98378 19.4022 9.03818 19.618 9.15929C19.9041 9.31984 20.1036 9.62493 20.3079 9.87302C21.2513 11.0188 21.7229 11.5918 21.8955 12.2236C22.0348 12.7334 22.0348 13.2666 21.8955 13.7764C21.6438 14.6979 20.8485 15.4704 20.2598 16.1854C19.9587 16.5511 19.8081 16.734 19.618 16.8407C19.4022 16.9618 19.1493 17.0162 18.8968 16.9958C18.6744 16.9778 18.45 16.8756 18.0011 16.6711C17.6018 16.4892 17.2032 16.3156 17.052 15.868C17 15.714 17 15.5412 17 15.1955V10.8045Z"
+            stroke="#212529"
+            stroke-width="1.5"
+          />
+          <path
+            d="M7 10.8044C7 10.3691 6.98778 9.97796 6.63591 9.67196C6.50793 9.56065 6.33825 9.48337 5.99891 9.3288C5.55001 9.12434 5.32556 9.02211 5.10316 9.00412C4.43591 8.95016 4.07692 9.40556 3.69213 9.87294C2.74875 11.0188 2.27706 11.5917 2.10446 12.2235C1.96518 12.7333 1.96518 13.2665 2.10446 13.7764C2.3562 14.6979 3.15152 15.4703 3.74021 16.1853C4.11129 16.636 4.46577 17.0473 5.10316 16.9957C5.32556 16.9777 5.55001 16.8755 5.99891 16.671C6.33825 16.5165 6.50793 16.4392 6.63591 16.3279C6.98778 16.0219 7 15.6307 7 15.1955V10.8044Z"
+            stroke="#212529"
+            stroke-width="1.5"
+          />
+          <path
+            d="M5 9C5 5.68629 8.13401 3 12 3C15.866 3 19 5.68629 19 9"
+            stroke="#212529"
+            stroke-width="1.5"
+            stroke-linecap="square"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M19 17V17.8C19 19.5673 17.2091 21 15 21H13"
+            stroke="#212529"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <div class="hidden flex-1 sm:block">
+        <span class="text-gray-secondary block text-base">24/7 Support</span>
+        <span class="text-gray-primary block text-base">888-777-999</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Onscroll -->
+  <div
+    x-data="{ isSticky: false }"
+    @scroll.window="isSticky = window.scrollY > 60"
+    class="relative xl:hidden"
+  >
+    <div
+      :class="isSticky ? 'fixed top-0 left-0 w-full z-50 shadow-regular bg-white border-b border-gray-300 animate-slide-down' : 'bg-white'"
+    >
+      <include src="./mobile-navbar.html" />
+    </div>
+    <!-- Placeholder to prevent layout shift when sticky -->
+    <div x-show="isSticky" class="h-[60px]" style="display: none"></div>
+  </div>
+</header>

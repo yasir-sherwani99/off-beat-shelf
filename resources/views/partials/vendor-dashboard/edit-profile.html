@@ -1,0 +1,196 @@
+<div>
+  <!-- Header -->
+  <div class="mb-6 flex items-center gap-6">
+    <button
+      @click="subTab = 'view'"
+      class="text-gray-primary border-gray-tertiary/24 flex size-12 items-center justify-center rounded-lg border transition-all hover:bg-gray-50 active:scale-95"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <path
+          d="M4 12L20 12"
+          stroke="#212529"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M8.99996 17C8.99996 17 4.00001 13.3176 4 12C3.99999 10.6824 9 7 9 7"
+          stroke="#212529"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <h3 class="text-gray-primary text-2xl font-bold">Edit Profile</h3>
+  </div>
+
+  <!-- Form Card -->
+  <div class="wow animate__fadeInUp rounded-2xl border border-gray-300 bg-white p-6" data-wow-delay="0.0s">
+    <form action="#">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="relative w-full lg:col-span-full">
+          <input
+            type="text"
+            id="phone"
+            placeholder=" "
+            class="peer focus:border-primary-main focus:ring-primary-main/10 border-gray-tertiary/32 w-full rounded-lg border px-3.5 py-4 text-base focus:ring-4 focus:outline-none"
+          />
+          <label
+            for="phone"
+            class="peer-focus:text-primary-main peer-not-placeholder-shown:text-primary-main text-gray-secondary absolute top-1/2 left-[14px] -translate-y-1/2 bg-white px-1 text-base transition-all duration-300 peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:left-3.5 peer-not-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-placeholder-shown:left-[14px] peer-placeholder-shown:-translate-y-1/2 peer-focus:top-0 peer-focus:left-3.5 peer-focus:-translate-y-1/2"
+          >
+            Phone Number
+          </label>
+        </div>
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="owner-name"
+            placeholder=" "
+            class="peer focus:border-primary-main focus:ring-primary-main/10 border-gray-tertiary/32 w-full rounded-lg border px-3.5 py-4 text-base focus:ring-4 focus:outline-none"
+          />
+          <label
+            for="owner-name"
+            class="peer-focus:text-primary-main peer-not-placeholder-shown:text-primary-main text-gray-secondary absolute top-1/2 left-[14px] -translate-y-1/2 bg-white px-1 text-base transition-all duration-300 peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:left-3.5 peer-not-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-placeholder-shown:left-[14px] peer-placeholder-shown:-translate-y-1/2 peer-focus:top-0 peer-focus:left-3.5 peer-focus:-translate-y-1/2"
+          >
+            Owner Name
+          </label>
+        </div>
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="email"
+            placeholder=" "
+            class="peer focus:border-primary-main focus:ring-primary-main/10 border-gray-tertiary/32 w-full rounded-lg border px-3.5 py-4 text-base focus:ring-4 focus:outline-none"
+          />
+          <label
+            for="email"
+            class="peer-focus:text-primary-main peer-not-placeholder-shown:text-primary-main text-gray-secondary absolute top-1/2 left-[14px] -translate-y-1/2 bg-white px-1 text-base transition-all duration-300 peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:left-3.5 peer-not-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-placeholder-shown:left-[14px] peer-placeholder-shown:-translate-y-1/2 peer-focus:top-0 peer-focus:left-3.5 peer-focus:-translate-y-1/2"
+          >
+            Email
+          </label>
+        </div>
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="phone"
+            placeholder=" "
+            class="peer focus:border-primary-main focus:ring-primary-main/10 border-gray-tertiary/32 w-full rounded-lg border px-3.5 py-4 text-base focus:ring-4 focus:outline-none"
+          />
+          <label
+            for="phone"
+            class="peer-focus:text-primary-main peer-not-placeholder-shown:text-primary-main text-gray-secondary absolute top-1/2 left-[14px] -translate-y-1/2 bg-white px-1 text-base transition-all duration-300 peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:left-3.5 peer-not-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-placeholder-shown:left-[14px] peer-placeholder-shown:-translate-y-1/2 peer-focus:top-0 peer-focus:left-3.5 peer-focus:-translate-y-1/2"
+          >
+            Phone Number
+          </label>
+        </div>
+        <!-- Category -->
+        <div class="relative w-full">
+          <select
+            id="subject"
+            required
+            class="peer border-gray-tertiary/32 focus:border-primary-main focus:ring-primary-main/10 w-full rounded-lg border px-3.5 py-4 text-base transition-all outline-none focus:ring-4"
+          >
+            <option value="" disabled selected hidden></option>
+            <option value="general">General Inquiry</option>
+            <option value="support">Technical Support</option>
+            <option value="billing">Billing Issues</option>
+            <option value="other">Other</option>
+          </select>
+          <label
+            for="subject"
+            class="text-gray-secondary peer-focus:text-primary-main peer-valid:text-primary-main pointer-events-none absolute top-1/2 left-[14px] -translate-y-1/2 bg-white px-1 text-base transition-all duration-300 peer-valid:top-0 peer-valid:left-3.5 peer-valid:-translate-y-1/2 peer-focus:top-0 peer-focus:left-3.5 peer-focus:-translate-y-1/2"
+          >
+            Category
+          </label>
+        </div>
+        <!-- Country -->
+        <div class="relative w-full">
+          <select
+            id="subject"
+            required
+            class="peer border-gray-tertiary/32 focus:border-primary-main focus:ring-primary-main/10 w-full rounded-lg border px-3.5 py-4 text-base transition-all outline-none focus:ring-4"
+          >
+            <option value="" disabled selected hidden></option>
+            <option value="general">General Inquiry</option>
+            <option value="support">Technical Support</option>
+            <option value="billing">Billing Issues</option>
+            <option value="other">Other</option>
+          </select>
+          <label
+            for="subject"
+            class="text-gray-secondary peer-focus:text-primary-main peer-valid:text-primary-main pointer-events-none absolute top-1/2 left-[14px] -translate-y-1/2 bg-white px-1 text-base transition-all duration-300 peer-valid:top-0 peer-valid:left-3.5 peer-valid:-translate-y-1/2 peer-focus:top-0 peer-focus:left-3.5 peer-focus:-translate-y-1/2"
+          >
+            Country
+          </label>
+        </div>
+        <!-- City -->
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="phone"
+            placeholder=" "
+            class="peer focus:border-primary-main focus:ring-primary-main/10 border-gray-tertiary/32 w-full rounded-lg border px-3.5 py-4 text-base focus:ring-4 focus:outline-none"
+          />
+          <label
+            for="phone"
+            class="peer-focus:text-primary-main peer-not-placeholder-shown:text-primary-main text-gray-secondary absolute top-1/2 left-[14px] -translate-y-1/2 bg-white px-1 text-base transition-all duration-300 peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:left-3.5 peer-not-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-placeholder-shown:left-[14px] peer-placeholder-shown:-translate-y-1/2 peer-focus:top-0 peer-focus:left-3.5 peer-focus:-translate-y-1/2"
+          >
+            Phone Number
+          </label>
+        </div>
+        <!-- State -->
+        <div class="relative w-full">
+          <select
+            id="subject"
+            required
+            class="peer border-gray-tertiary/32 focus:border-primary-main focus:ring-primary-main/10 w-full rounded-lg border px-3.5 py-4 text-base transition-all outline-none focus:ring-4"
+          >
+            <option value="" disabled selected hidden></option>
+            <option value="general">General Inquiry</option>
+            <option value="support">Technical Support</option>
+            <option value="billing">Billing Issues</option>
+            <option value="other">Other</option>
+          </select>
+          <label
+            for="subject"
+            class="text-gray-secondary peer-focus:text-primary-main peer-valid:text-primary-main pointer-events-none absolute top-1/2 left-[14px] -translate-y-1/2 bg-white px-1 text-base transition-all duration-300 peer-valid:top-0 peer-valid:left-3.5 peer-valid:-translate-y-1/2 peer-focus:top-0 peer-focus:left-3.5 peer-focus:-translate-y-1/2"
+          >
+            State
+          </label>
+        </div>
+        <!-- City -->
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="phone"
+            placeholder=" "
+            class="peer focus:border-primary-main focus:ring-primary-main/10 border-gray-tertiary/32 w-full rounded-lg border px-3.5 py-4 text-base focus:ring-4 focus:outline-none"
+          />
+          <label
+            for="phone"
+            class="peer-focus:text-primary-main peer-not-placeholder-shown:text-primary-main text-gray-secondary absolute top-1/2 left-[14px] -translate-y-1/2 bg-white px-1 text-base transition-all duration-300 peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:left-3.5 peer-not-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-placeholder-shown:left-[14px] peer-placeholder-shown:-translate-y-1/2 peer-focus:top-0 peer-focus:left-3.5 peer-focus:-translate-y-1/2"
+          >
+            Zip Code
+          </label>
+        </div>
+      </div>
+      <!-- Submit Button -->
+      <div class="flex justify-end pt-6">
+        <button
+          type="submit"
+          class="bg-primary-main hover:bg-primary-main-dark text-success-light w-full items-center justify-center rounded-lg px-5 py-3 text-base font-medium transition-all hover:text-white sm:inline-flex sm:w-auto"
+        >
+          Update Profile
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

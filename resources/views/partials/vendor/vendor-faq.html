@@ -1,0 +1,97 @@
+<section class="pb-17.5">
+  <div class="custom-container">
+    <div
+      class="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 xl:grid-cols-12"
+    >
+      <!-- Left: Image -->
+      <div class="relative overflow-hidden rounded-2xl xl:col-span-5">
+        <img
+          src="./images/vendor/vendor-account/faq-img.webp"
+          alt="Fresh Floating Vegetables"
+          class="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+        />
+      </div>
+
+      <!-- Right: Content & Steps -->
+      <div class="xl:col-span-7">
+        <div class="mb-10">
+          <h2 class="text-32 text-gray-primary mb-4 leading-tight font-bold">
+            How It Works
+          </h2>
+          <p class="text-gray-secondary text-base leading-relaxed">
+            Getting started is simple. Apply to become a vendor, set up your
+            store, and start selling. We'll guide you through every step, so you
+            can focus on growing your business.
+          </p>
+        </div>
+
+        <div x-data="{ activeAccordion: 1 }" class="space-y-0">
+          <template
+            x-for="(item, index) in [
+            { id: 1, title: '1. Submit your application', content: 'We\'re always here to help you. Whether you have a question, need support, or just want to learn more about our services, our team is ready to assist you every step of the way.' },
+            { id: 2, title: '2. Get verified', content: 'Our team reviews your application to ensure quality and compliance. Once verified, you get full access to the vendor dashboard.' },
+            { id: 3, title: '3. Set up your shop', content: 'Customize your store profile, add your products with high-quality images and descriptions, and set your shipping preferences.' },
+            { id: 4, title: '4. Start selling and growing', content: 'Go live and start receiving orders! Use our analytics tools to track your performance and scale your business.' }
+          ]"
+            :key="item.id"
+          >
+            <div
+              class="border-b border-gray-300 py-6 last:border-0 last:pb-0"
+              :class="{ 'pt-0': index === 0 }"
+            >
+              <button
+                @click="activeAccordion = activeAccordion === item.id ? null : item.id"
+                class="flex w-full items-center justify-between text-left transition-all"
+              >
+                <span
+                  class="text-base leading-7 font-medium transition-colors duration-300"
+                  :class="activeAccordion === item.id ? 'text-primary-main' : 'text-gray-primary'"
+                  x-text="item.title"
+                ></span>
+                <span class="text-gray-primary">
+                  <svg
+                    x-show="activeAccordion === item.id"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M21.25 12C21.25 12.6904 20.6904 13.25 20 13.25L4 13.25C3.30964 13.25 2.75 12.6904 2.75 12C2.75 11.3096 3.30964 10.75 4 10.75L20 10.75C20.6904 10.75 21.25 11.3096 21.25 12Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+
+                  <svg
+                    x-show="activeAccordion !== item.id"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="19"
+                    height="19"
+                    viewBox="0 0 19 19"
+                    fill="none"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M9.25 0C9.94036 0 10.5 0.559644 10.5 1.25L10.5 8L17.25 8C17.9404 8 18.5 8.55964 18.5 9.25C18.5 9.94036 17.9404 10.5 17.25 10.5L10.5 10.5L10.5 17.25C10.5 17.9404 9.94036 18.5 9.25 18.5C8.55964 18.5 8 17.9404 8 17.25L8 10.5L1.25 10.5C0.559644 10.5 0 9.94036 0 9.25C0 8.55964 0.559644 8 1.25 8L8 8L8 1.25C8 0.559644 8.55964 0 9.25 0Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div x-show="activeAccordion === item.id" class="pt-4" x-collapse>
+                <p
+                  class="text-gray-secondary text-base leading-relaxed"
+                  x-text="item.content"
+                ></p>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

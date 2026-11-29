@@ -1,0 +1,345 @@
+<div class="space-y-6">
+  <h3 class="text-gray-primary text-2xl font-bold">Setting</h3>
+
+  <div class="wow animate__fadeInUp border-gray-tertiary/24 rounded-2xl border bg-white p-6" data-wow-delay="0.0s">
+    <!-- Notification Section -->
+    <div x-data="{ selected: 'desktop' }">
+      <div class="mb-2 flex items-center gap-2.5">
+        <div
+          class="bg-primary-main text-success-light flex size-9 items-center justify-center rounded-full"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+          >
+            <path
+              d="M4.29864 9.57715C4.23741 10.7405 4.3078 11.9788 3.26844 12.7583C2.7847 13.1211 2.5 13.6905 2.5 14.2952C2.5 15.127 3.1515 15.8346 4 15.8346H16C16.8485 15.8346 17.5 15.127 17.5 14.2952C17.5 13.6905 17.2153 13.1211 16.7316 12.7583C15.6922 11.9788 15.7626 10.7405 15.7014 9.57715C15.5418 6.54482 13.0365 4.16797 10 4.16797C6.96348 4.16797 4.45824 6.54482 4.29864 9.57715Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M8.75 2.60547C8.75 3.29582 9.30964 4.16797 10 4.16797C10.6904 4.16797 11.25 3.29582 11.25 2.60547C11.25 1.91511 10.6904 1.66797 10 1.66797C9.30964 1.66797 8.75 1.91511 8.75 2.60547Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M12.5 15.832C12.5 17.2127 11.3807 18.332 10 18.332C8.61929 18.332 7.5 17.2127 7.5 15.832"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <h4 class="text-gray-primary text-base font-medium">Notification</h4>
+      </div>
+
+      <div
+        class="border-gray-tertiary/24 flex flex-col gap-4 border-b pb-6 pl-11"
+      >
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="notification"
+            value="desktop"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'desktop' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'desktop' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal"
+            >Show Desktop Notifications</span
+          >
+        </label>
+
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="notification"
+            value="enable"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'enable' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'enable' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal"
+            >Enable Notifications</span
+          >
+        </label>
+
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="notification"
+            value="activity"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'activity' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'activity' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal"
+            >Get notification for my own activity</span
+          >
+        </label>
+
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="notification"
+            value="dnd"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'dnd' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'dnd' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal">DND</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Deactivate Account Section -->
+    <div class="mt-6" x-data="{ selected: 'privacy' }">
+      <div class="mb-2 flex items-center gap-2.5">
+        <div
+          class="bg-primary-main text-success-light flex size-9 items-center justify-center rounded-full"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+          >
+            <path
+              d="M5.48131 12.9026C4.30234 13.6046 1.21114 15.0381 3.09388 16.8318C4.01359 17.708 5.03791 18.3346 6.32572 18.3346H13.6743C14.9621 18.3346 15.9864 17.708 16.9061 16.8318C18.7889 15.0381 15.6977 13.6046 14.5187 12.9026C11.754 11.2564 8.24599 11.2564 5.48131 12.9026Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M13.75 5.41797C13.75 7.48904 12.0711 9.16797 10 9.16797C7.92893 9.16797 6.25 7.48904 6.25 5.41797C6.25 3.3469 7.92893 1.66797 10 1.66797C12.0711 1.66797 13.75 3.3469 13.75 5.41797Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+          </svg>
+        </div>
+        <h4 class="text-gray-primary text-base font-medium">
+          Deactivate Account
+        </h4>
+      </div>
+
+      <div
+        class="border-gray-tertiary/24 flex flex-col gap-4 border-b pb-6 pl-11"
+      >
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="deactivate"
+            value="privacy"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'privacy' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'privacy' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal"
+            >I have a privacy concern</span
+          >
+        </label>
+
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="deactivate"
+            value="temporary"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'temporary' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'temporary' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal"
+            >This is temporary</span
+          >
+        </label>
+
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="deactivate"
+            value="other"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'other' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'other' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal">Other</span>
+        </label>
+
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="deactivate"
+            value="dnd"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'dnd' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'dnd' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal">DND</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Delete Account Section -->
+    <div class="mt-6" x-data="{ selected: 'no_longer' }">
+      <div class="mb-2 flex items-center gap-2.5">
+        <div
+          class="bg-primary-main text-success-light flex size-9 items-center justify-center rounded-full"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M18.7999 13.5829L12.4083 2.98292C11.883 2.16125 10.9751 1.66406 9.99992 1.66406C9.02473 1.66406 8.11682 2.16125 7.59159 2.98292L1.19992 13.5829C0.740376 14.349 0.724492 15.302 1.15825 16.0829C1.6599 16.9622 2.59595 17.5034 3.60825 17.4996H16.3916C17.397 17.5103 18.3314 16.9827 18.8416 16.1162C19.2883 15.3268 19.2724 14.3573 18.7999 13.5829ZM9.99992 14.1662C9.53968 14.1662 9.16659 13.7932 9.16659 13.3329C9.16659 12.8727 9.53968 12.4996 9.99992 12.4996C10.4602 12.4996 10.8333 12.8727 10.8333 13.3329C10.8333 13.7932 10.4602 14.1662 9.99992 14.1662ZM9.99992 11.6662C10.4602 11.6662 10.8333 11.2932 10.8333 10.8329V7.49958C10.8333 7.03934 10.4602 6.66625 9.99992 6.66625C9.53968 6.66625 9.16659 7.03934 9.16659 7.49958V10.8329C9.16659 11.2932 9.53968 11.6662 9.99992 11.6662Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+        <h4 class="text-gray-primary text-base font-medium">Delete Account</h4>
+      </div>
+
+      <div class="flex flex-col gap-4 pl-11">
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="delete"
+            value="no_longer"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'no_longer' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'no_longer' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal"
+            >No longer usable</span
+          >
+        </label>
+
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="delete"
+            value="switch"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'switch' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'switch' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal"
+            >Want to switch on other account</span
+          >
+        </label>
+
+        <label class="group flex cursor-pointer items-center gap-2">
+          <input
+            type="radio"
+            name="delete"
+            value="other"
+            x-model="selected"
+            class="hidden"
+          />
+          <div
+            class="group-hover:border-primary-main border-action-active flex size-6 items-center justify-center rounded-full border-2 transition-all"
+            :class="selected === 'other' ? 'border-primary-main' : 'border-action-active'"
+          >
+            <div
+              class="bg-primary-main size-3 rounded-full transition-opacity"
+              :class="selected === 'other' ? 'opacity-100' : 'opacity-0'"
+            ></div>
+          </div>
+          <span class="text-gray-primary text-sm font-normal">Other</span>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
