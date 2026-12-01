@@ -17,10 +17,9 @@ return new class extends Migration
             $table->foreignId('category_id')->nullable();
             $table->string('name');
             $table->string('slug');
+            $table->string('sku', 100)->nullable();
             $table->string('short_description', 255)->nullable();
             $table->text('description')->nullable();
-            $table->decimal('sale_price', 10, 2)->default(0);
-            $table->decimal('cost_price', 10, 2)->default(0);
             $table->string('meta_title', 255)->nullable();
             $table->string('meta_description', 500)->nullable(); 
             $table->boolean('is_featured')->default(false);
