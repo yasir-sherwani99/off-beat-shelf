@@ -20,7 +20,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             BrandSeeder::class,
             CategorySeeder::class,
+            BrandCategorySeeder::class,
             ProductSeeder::class,
+            ProductVariantSeeder::class,
         ]);
     }
 }

@@ -15,6 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug');
+            $table->foreignId('parent_id')
+                    ->nullable()
+                    ->constrained('categories')
+                    ->nullOnDelete();
             $table->string('description', 255)->nullable();
             $table->string('image')->nullable();
             $table->boolean('is_active')->default(true);

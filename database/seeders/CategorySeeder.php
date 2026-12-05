@@ -13,32 +13,81 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-         $categories = [
-            [
-                'name' => 'Cosmetics',
-                'slug' => 'cosmetics',
-                'description' => 'Cosmetics and beauty products',
-                'image' => null,
-                'is_active' => true,
-            ],
-            [
-                'name' => 'Herbal Products',
-                'slug' => 'herbal-products',
-                'description' => 'Natural and herbal products',
-                'image' => null,
-                'is_active' => true,
-            ],
-            [
-                'name' => 'Organic Products',
-                'slug' => 'organic-products',
-                'description' => 'Organic and eco-friendly products',
-                'image' => null,
-                'is_active' => true,
-            ],
+        // Main Categories
+        $skincare = Category::create([
+            'name' => 'Skincare',
+            'slug' => 'skincare',
+            'parent_id' => null,
+            'description' => 'Skincare products for healthy skin',
+            'is_active' => true
+        ]);
+
+        $makeup = Category::create([
+            'name' => 'Makeup',
+            'slug' => 'makeup',
+            'parent_id' => null,
+            'description' => 'Makeup and beauty products',
+            'is_active' => true
+        ]);
+
+        $organic = Category::create([
+            'name' => 'Organic Products',
+            'slug' => 'organic-products',
+            'parent_id' => null,
+            'description' => 'Organic and eco-friendly products',
+            'is_active' => true
+        ]);
+
+        // Skincare Subcategories
+        $skincareSubcategories = [
+            'Cleansers',
+            'Moisturizers',
+            'Serums',
+            'Sunscreens',
+            'Eye Care',
+            'Body Care',
         ];
 
-        foreach ($categories as $category) {
-            Category::create($category);
+        foreach ($skincareSubcategories as $index => $name) {
+            Category::create([
+                'name' => $name,
+                'slug' => str()->slug($name),
+                'parent_id' => $skincare->id,
+                'is_active' => true
+            ]);
+        }
+
+        // Makeup Subcategories
+        $makeupSubcategories = [
+            'Foundation',
+            'Lipstick',
+            'Concealer',
+            'Mascara',
+            'Blush',
+        ];
+
+        foreach ($makeupSubcategories as $index => $name) {
+            Category::create([
+                'name' => $name,
+                'slug' => str()->slug($name),
+                'parent_id' => $makeup->id,
+                'is_active' => true
+            ]);
+        }
+
+        // Organic Products Subcategories
+        $organicSubcategories = [
+            'Honey',
+            'Olive Oil',
+        ];
+
+        foreach ($organicSubcategories as $index => $name) {
+            Category::create([
+                'name' => $name,
+                'slug' => str()->slug($name),
+                'parent_id' => $organic->id,
+                'is_active' => true
+            ]);
         }
     }
 }

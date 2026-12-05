@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('sku', 100)->nullable();
             $table->string('short_description', 255)->nullable();
             $table->text('description')->nullable();
+            $table->string('feature_image')->nullable();
             $table->string('meta_title', 255)->nullable();
             $table->string('meta_description', 500)->nullable(); 
             $table->boolean('is_featured')->default(false);

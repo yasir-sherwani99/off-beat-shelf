@@ -70,7 +70,10 @@
     </div>
     <div class="swiper beauty-22-slider">
       <div class="swiper-wrapper pb-1">
-        <article class="wow animate__fadeInUp swiper-slide" data-wow-duration="1.2s">
+        @foreach ($products as $product)
+          <livewire:product-card :product="$product" />
+        @endforeach
+        {{-- <article class="wow animate__fadeInUp swiper-slide" data-wow-duration="1.2s">
           <div
             class="flex flex-col gap-3 rounded-2xl border border-gray-300 p-4"
           >
@@ -1289,7 +1292,7 @@
               </button>
             </div>
           </div>
-        </article>
+        </article> --}}
       </div>
     </div>
   </div>

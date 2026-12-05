@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Brand extends Model
 {
@@ -21,4 +23,17 @@ class Brand extends Model
         'description',
         'is_active',
     ];
+
+    // Brand Products
+    public function products(): HasMany
+    {
+        return $this->hasMany(Product::class);
+    }
+
+    // Brand Categories
+    public function categories(): BelongsToMany
+    {
+        return $this->belongsToMany(Category::class)
+                    ->withTimestamps();
+    }
 }

@@ -16,9 +16,9 @@ return new class extends Migration
             $table->foreignId('product_id')->nullable();
             $table->string('variant_name')->nullable();
             $table->string('sku')->nullable();
-            $table->integer('weight')->nullable();
+            $table->decimal('weight', 8, 2)->nullable();
             $table->enum('weight_unit', ['g', 'kg', 'mg', 'lb'])->nullable();
-            $table->integer('volume')->nullable();
+            $table->decimal('volume', 8, 2)->nullable();
             $table->enum('volume_unit', ['ml', 'L'])->nullable();
             $table->decimal('price', 10, 2);
             $table->decimal('sales_price', 10, 2)->nullable();

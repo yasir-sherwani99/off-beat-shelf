@@ -1,9 +1,9 @@
 <main>
     @include('partials.home-21.hero-21')
 
-    @include('partials.home-21.category-slider-21')
+    @include('partials.home-21.category-slider-21', ['categories' => $categories])
 
-    @include('partials.home-21.todays-offer-slider')
+    @include('partials.home-21.todays-offer-slider', ['products' => $products])
 
     @include('partials.common.discount-cta')
 

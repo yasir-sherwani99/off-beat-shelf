@@ -13,6 +13,22 @@ class BrandSeeder extends Seeder
      */
     public function run(): void
     {
-        Brand::factory()->count(5)->create();
+        $brands = [
+            'CeraVe',
+            'The Ordinary',
+            'Cetaphil',
+            'Neutrogena',
+            'OBS',
+        ];
+
+        foreach ($brands as $index => $name) {
+            Brand::updateOrCreate(
+                ['slug' => str()->slug($name)],
+                [
+                    'name' => $name,
+                    'is_active' => true
+                ]
+            );
+        }
     }
 }

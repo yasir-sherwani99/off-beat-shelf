@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ProductVariant extends Model
 {
@@ -28,4 +29,10 @@ class ProductVariant extends Model
         'is_default',
         'is_active',
     ];
+
+    // Variant belongs to a product
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
+    }
 }
