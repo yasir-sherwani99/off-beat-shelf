@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('carts', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->nullable()->constrained()->onDelete('cascade');   
+            $table->foreignId('session_id')->nullable()->constrained()->onDelete('cascade');
+            $table->enum('status', ['active', 'converted', 'abandoned'])->default('active');
+            $table->timestamp('expires_at')->nullable();
             $table->timestamps();
         });
     }
