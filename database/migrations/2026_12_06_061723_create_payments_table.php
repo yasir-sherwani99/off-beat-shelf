@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('order_id')
                 ->constrained()
                 ->cascadeOnDelete();
-            $table->enum('payment_method', ['credit_card', 'paypal', 'bank_transfer', 'cash_on_delivery'])->default('cash_on_delivery');
+            $table->enum('payment_method', ['COD','BANK_TRANSFER','JAZZCASH','EASYPAISA','CARD'])->default('COD');
             $table->string('gateway')->nullable();
             $table->decimal('amount', 12, 2);
             $table->enum('currency', ['USD', 'EUR', 'GBP', 'JPY', 'PKR'])->default('PKR');

@@ -26,7 +26,7 @@ return new class extends Migration
             $table->decimal('shipping_amount', 12, 2)->default(0);
             $table->decimal('tax_amount', 12, 2)->default(0);
             $table->decimal('grand_total', 12, 2);
-            $table->enum('payment_method', ['credit_card', 'paypal', 'bank_transfer', 'cash_on_delivery'])->default('cash_on_delivery');
+            $table->enum('payment_method', ['COD','BANK_TRANSFER','JAZZCASH','EASYPAISA','CARD'])->default('COD');
             $table->enum('payment_status', ['pending', 'paid', 'failed', 'refunded'])->default('pending');
             $table->enum('order_status', ['pending', 'processing', 'confirmed', 'shipped', 'delivered', 'cancelled'])->default('pending');
             $table->string('customer_notes', 500)->nullable();

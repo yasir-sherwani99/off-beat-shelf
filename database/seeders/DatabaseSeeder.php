@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             BrandCategorySeeder::class,
             ProductSeeder::class,
             ProductVariantSeeder::class,
+            PaymentMethodSeeder::class,
         ]);
     }
 }

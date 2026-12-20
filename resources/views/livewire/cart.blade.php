@@ -13,7 +13,7 @@
             </div>
             <!-- Sidebar Order Summary -->
             <div class="xl:col-span-4">
-              <livewire:cart-order-summary :cart="$cart" />
+              <livewire:cart-summary :cart="$cart" />
             </div>
           </div>
         </div>

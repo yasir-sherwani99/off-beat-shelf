@@ -22,8 +22,6 @@ class Cart extends Component
 
         $cart = $cartQuery->with(['items.product', 'items.productVariant'])->first();
 
-    //    dd($cart);
-
         return view('livewire.cart', [
             'cart' => $cart,
             'cartItems' => $cart?->items ?? collect(),
