@@ -3,7 +3,12 @@
 use Livewire\Component;
 
 new class extends Component {
-    //
+    public $cart;
+
+    public function mount($cart): void
+    {
+        $this->cart = $cart;
+    }
 };
 ?>
 
@@ -13,7 +18,7 @@ new class extends Component {
     <!-- Order Summary Inner Box -->
     <div class="space-y-6 rounded-2xl border border-gray-300 bg-white p-4 sm:p-6">
         <h3 class="text-gray-primary text-xl font-bold">
-            Oder Summary
+            Order Summary
         </h3>
         <!-- Coupon Form -->
         <livewire:coupon-form />

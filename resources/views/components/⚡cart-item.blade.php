@@ -1,24 +1,91 @@
 <?php
 
 use Livewire\Component;
+use App\Models\Cart;
+use App\Models\CartItem as CartItemModel;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Locked;
 
 new class extends Component
 {
     public $cart;
-
     public $cartItem;
+
+    #[Locked]
+    public bool $confirmingRemoval = false;
 
     public function mount($cart, $cartItem): void
     {
         $this->cart = $cart;
         $this->cartItem = $cartItem;
     }
+
+    public function incrementQuantity(): void
+    {
+        $cartItem = $this->currentCartItem();
+        $cartItem->increment('quantity');
+        $this->cartItem = $cartItem->refresh();
+
+        $this->dispatch('cart-updated');
+    }
+
+    public function decrementQuantity(): void
+    {
+        $cartItem = $this->currentCartItem();
+
+        if ($cartItem->quantity <= 1) {
+            return;
+        }
+
+        $cartItem->decrement('quantity');
+        $this->cartItem = $cartItem->refresh();
+
+        $this->dispatch('cart-updated');
+    }
+
+    public function removeCartItem(): void
+    {
+        abort_unless($this->confirmingRemoval, 403);
+
+        $cartItem = $this->currentCartItem();
+        $cartItem->delete();
+        $this->confirmingRemoval = false;
+
+        $this->dispatch('cart-updated');
+    }
+
+    public function confirmRemove(): void
+    {
+        $this->confirmingRemoval = true;
+    }
+
+    public function cancelRemove(): void
+    {
+        $this->confirmingRemoval = false;
+    }
+
+    private function currentCartItem(): CartItemModel
+    {
+        $cartQuery = Cart::query()
+            ->whereKey($this->cart->getKey())
+            ->where('status', 'active');
+
+        if (Auth::check()) {
+            $cartQuery->where('user_id', Auth::id());
+        } else {
+            $cartQuery->whereNull('user_id')
+                ->where('session_id', session()->getId());
+        }
+
+        $cart = $cartQuery->firstOrFail();
+
+        return $cart->items()->whereKey($this->cartItem->getKey())->firstOrFail();
+    }
 };
 ?>
 
 <tr
     class="border-b border-gray-100 last:border-b-0"
-    x-data="{ qty: {{ (int) $cartItem->quantity }}, unitPrice: {{ (float) $cartItem->unit_price }} }"
 >
     <td class="p-4 whitespace-nowrap first:pl-6">
         <div class="flex items-center gap-3">
@@ -89,9 +156,12 @@ new class extends Component
         <div class="border-gray-tertiary/32 flex w-28 items-center justify-between gap-3 rounded-lg border bg-white px-3 py-2"
         >
             <button 
-                :disabled="qty <= 1" 
+                type="button"
+                @disabled($cartItem->quantity <= 1)
+                wire:click="decrementQuantity"
+                wire:loading.attr="disabled"
+                wire:target="decrementQuantity"
                 class="hover:text-primary-main text-gray-500 transition-colors disabled:pointer-events-none disabled:opacity-30"
-                @click="if (qty > 1) qty--"
             >
                 <svg fill="none" height="18" viewbox="0 0 20 20" width="18"
                     xmlns="http://www.w3.org/2000/svg">
@@ -102,9 +172,12 @@ new class extends Component
                         stroke="currentColor" stroke-width="1.5"></path>
                 </svg>
             </button>
-            <span class="text-gray-primary text-base font-semibold" x-text="qty">{{ $cartItem->quantity }}</span>
+            <span class="text-gray-primary text-base font-semibold">{{ $cartItem->quantity }}</span>
             <button 
-                @click="qty++" 
+                type="button"
+                wire:click="incrementQuantity"
+                wire:loading.attr="disabled"
+                wire:target="incrementQuantity"
                 class="hover:text-primary-main text-gray-500 transition-colors"
             >
                 <svg fill="none" height="18" viewbox="0 0 20 20" width="18"
@@ -121,15 +194,67 @@ new class extends Component
     <td class="p-4 whitespace-nowrap">
         <span
             class="text-gray-primary text-base font-medium"
-            x-text="'Rs. ' + (unitPrice * qty).toFixed(2)"
         >{{ 'Rs. ' . number_format($cartItem->total_price, 2) }}</span>
     </td>
     <td class="p-4 whitespace-nowrap last:pr-6">
-        <button class="hover:text-error-dark text-gray-900 transition-colors">
+        <button
+            type="button"
+            wire:click="confirmRemove"
+            aria-label="Remove {{ $cartItem->productVariant?->variant_name ?? $cartItem->product?->name ?? 'item' }} from cart"
+            class="hover:text-error-dark text-gray-900 transition-colors disabled:opacity-50"
+        >
             <svg fill="none" height="20" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
                 <path d="M19 5L5 19M5 5L19 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
                     stroke-width="1.5"></path>
             </svg>
         </button>
+
+        @if ($confirmingRemoval)
+            <dialog
+                closedby="any"
+                x-init="$el.showModal()"
+                x-on:close="$wire.cancelRemove()"
+                aria-labelledby="remove-cart-item-title-{{ $cartItem->id }}"
+                aria-describedby="remove-cart-item-description-{{ $cartItem->id }}"
+                class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-6 shadow-xl backdrop:bg-black/50"
+            >
+                <h2
+                    id="remove-cart-item-title-{{ $cartItem->id }}"
+                    class="text-gray-primary text-lg font-semibold"
+                >
+                    Remove this item?
+                </h2>
+                <p
+                    id="remove-cart-item-description-{{ $cartItem->id }}"
+                    class="text-gray-secondary mt-2 text-pretty"
+                >
+                    Are you sure you want to remove
+                    <span class="text-gray-primary font-semibold">
+                        {{ $cartItem->productVariant?->variant_name ?? $cartItem->product?->name ?? 'this item' }}
+                    </span>
+                    from your cart?
+                </p>
+                <div class="mt-6 flex justify-end gap-3">
+                    <button
+                        type="button"
+                        autofocus
+                        x-on:click="$el.closest('dialog').close()"
+                        class="rounded-lg px-3.5 py-2 text-sm font-medium text-gray-900 ring-1 ring-gray-300 ring-inset hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        type="button"
+                        wire:click="removeCartItem"
+                        wire:loading.attr="disabled"
+                        wire:target="removeCartItem"
+                        class="rounded-lg bg-red-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        <span wire:loading.remove wire:target="removeCartItem">Remove item</span>
+                        <span wire:loading wire:target="removeCartItem">Removing...</span>
+                    </button>
+                </div>
+            </dialog>
+        @endif
     </td>
 </tr>
