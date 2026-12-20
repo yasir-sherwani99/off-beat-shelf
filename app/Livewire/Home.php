@@ -24,8 +24,6 @@ class Home extends Component
             ->take(8)
             ->get();
 
-        // dd($products);
-
         return view('livewire.home', [
             'products' => $products,
             'categories' => $categories 

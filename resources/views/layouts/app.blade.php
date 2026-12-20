@@ -33,6 +33,8 @@
 
     <x-common.scroll-top-top />
 
+    <x-snackbar />
+
     @livewireScripts
 
 </body>
